@@ -1,12 +1,19 @@
 <?php
+
 namespace Database\Seeders;
 
-use App\Models\{Card, Category, Game, Store, User};
+use App\Models\Card;
+use App\Models\Category;
+use App\Models\Game;
+use App\Models\Store;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
-class DatabaseSeeder extends Seeder {
-    public function run(): void {
+class DatabaseSeeder extends Seeder
+{
+    public function run(): void
+    {
         User::create(['name' => 'Admin', 'username' => 'admin', 'email' => 'admin@digidex.test',
             'password' => Hash::make('password'), 'role' => 'admin']);
 
@@ -32,11 +39,12 @@ class DatabaseSeeder extends Seeder {
             $card = Card::create([
                 'game_id' => $game->id, 'code' => $code, 'name' => $name, 'rarity' => $rarity,
                 'description' => "Kartu $name dari game {$game->name}.",
+                'image' => "images/cards/$code.png",
                 'price_yen' => $yen, 'price_idr' => $yen * 120, 'views' => rand(10, 500),
             ]);
             $card->categories()->attach($cats->random()->id);
             $card->stores()->attach([
-                $jp->id  => ['price' => $yen],
+                $jp->id => ['price' => $yen],
                 $id1->id => ['price' => $yen * 125],
                 $id2->id => ['price' => $yen * 130],
             ]);
