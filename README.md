@@ -57,8 +57,8 @@ Pastikan sudah terpasang:
 ### 2. Clone dan pasang dependensi
 
 ```bash
-git clone <url-repository-ini> digidex
-cd digidex
+git clone https://github.com/IqbalZahyA/ManagementProyek
+cd ManagementProyek
 
 composer install
 npm install
@@ -73,18 +73,6 @@ php artisan key:generate
 
 Di Windows CMD, pakai `copy .env.example .env`.
 
-Buka `.env`, lalu atur koneksi database:
-
-```env
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=digidex
-DB_USERNAME=root
-DB_PASSWORD=
-```
-
-Setiap baris harus berformat `NAMA=nilai`, tanpa spasi di sekitar `=`. Jangan menempelkan perintah terminal ke dalam `.env`.
 
 ### 4. Buat database
 
