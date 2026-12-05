@@ -36,7 +36,7 @@
                     @if(auth()->check() && auth()->user()->avatar_url)
                         <img src="{{ auth()->user()->avatar_url }}" alt="" class="h-full w-full object-cover">
                     @else
-                        <x-icon-image class="w-5 h-5" />
+                        <x-lucide-user class="w-5 h-5" />
                     @endif
                 </a>
                 <button @click="menu = true" aria-label="Buka menu"
@@ -63,32 +63,43 @@
         </div>
         <ul class="space-y-1 p-4 font-semibold">
             @auth
-                @php $items = [['Profile', route('profile.edit')], ['Account', route('profile.account')], ['Stores', route('stores.index')], ['Cards', route('cards.index')]]; @endphp
+                @php $items = [
+                    ['Profile', route('profile.edit'), 'user'],
+                    ['Account', route('profile.account'), 'settings'],
+                    ['Stores', route('stores.index'), 'store'],
+                    ['Cards', route('cards.index'), 'layers'],
+                ]; @endphp
             @else
-                @php $items = [['Stores', route('stores.index')], ['Cards', route('cards.index')]]; @endphp
+                @php $items = [
+                    ['Stores', route('stores.index'), 'store'],
+                    ['Cards', route('cards.index'), 'layers'],
+                ]; @endphp
             @endauth
-            @foreach($items as [$label, $url])
+            @foreach($items as [$label, $url, $icon])
                 <li><a href="{{ $url }}"
                         class="flex items-center gap-4 rounded-lg px-3 py-3 hover:bg-indigo-50 hover:text-indigo-600">
-                        <span
-                            class="grid h-10 w-10 place-items-center rounded-full bg-indigo-100 text-indigo-600"><x-icon-image
-                                class="w-5 h-5" /></span>{{ $label }}
+                        <span class="grid h-10 w-10 place-items-center rounded-full bg-indigo-100 text-indigo-600">
+                            <x-dynamic-component :component="'lucide-' . $icon" class="h-5 w-5" />
+                        </span>{{ $label }}
                     </a></li>
             @endforeach
             @auth
                 @if(auth()->user()->isAdmin())
                     <li><a href="{{ route('admin.cards.index') }}"
                             class="flex items-center gap-4 rounded-lg px-3 py-3 text-orange-600 hover:bg-orange-50">
-                            <span class="grid h-10 w-10 place-items-center rounded-full bg-orange-100"><x-icon-image
-                                    class="w-5 h-5" /></span>Admin Panel</a></li>
+                            <span class="grid h-10 w-10 place-items-center rounded-full bg-orange-100"><x-lucide-shield
+                                    class="h-5 w-5" /></span>Admin Panel</a></li>
                 @endif
                 <li>
                     <form method="POST" action="{{ route('logout') }}">@csrf
-                        <button class="w-full rounded-lg px-3 py-3 text-left hover:bg-slate-100">Logout</button>
+                        <button class="flex w-full items-center gap-4 rounded-lg px-3 py-3 text-left hover:bg-slate-100">
+                            <span
+                                class="grid h-10 w-10 place-items-center rounded-full bg-slate-100 text-slate-600"><x-lucide-log-out
+                                    class="h-5 w-5" /></span>Logout</button>
                     </form>
                 </li>
             @else
-                <li><a href="{{ route('login') }}" class="block rounded-lg px-3 py-3 hover:bg-slate-100">Login</a></li>
+                <li><a href="{{ route('login') }}" class="block rounded-lg bg-slate-100 px-3 py-3 text-center hover:bg-slate-200">Login</a></li>
                 <li><a href="{{ route('register') }}"
                         class="block rounded-lg bg-orange-500 px-3 py-3 text-center text-white hover:bg-orange-600">Sign
                         Up</a></li>

@@ -10,7 +10,7 @@
                 @if($user->avatar_url)
                     <img x-show="!preview" src="{{ $user->avatar_url }}" alt="Foto {{ $user->name }}" class="h-full w-full object-cover">
                 @else
-                    <span x-show="!preview"><x-icon-image class="h-12 w-12"/></span>
+                    <span x-show="!preview"><x-lucide-user class="h-12 w-12"/></span>
                 @endif
             </div>
             <div class="min-w-0 flex-1">

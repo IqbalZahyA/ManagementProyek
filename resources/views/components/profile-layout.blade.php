@@ -1,9 +1,9 @@
 @props(['title' => 'Profile'])
 @php
     $nav = [
-        ['Profile', route('profile.edit'), 'profile.edit'],
-        ['Account', route('profile.account'), 'profile.account*'],
-        ['ToS', route('profile.tos'), 'profile.tos'],
+        ['Profile', route('profile.edit'), 'profile.edit', 'user'],
+        ['Account', route('profile.account'), 'profile.account*', 'settings'],
+        ['ToS', route('profile.tos'), 'profile.tos', 'file-text'],
     ];
 @endphp
 <x-site-layout :title="$title">
@@ -11,10 +11,10 @@
         <div class="grid gap-6 lg:grid-cols-[16rem_1fr]">
             <aside>
                 <nav class="flex gap-2 overflow-x-auto rounded-xl border border-slate-200 bg-white p-3 font-semibold lg:flex-col">
-                    @foreach($nav as [$label, $url, $pattern])
+                    @foreach($nav as [$label, $url, $pattern, $icon])
                         <a href="{{ $url }}"
                            class="flex shrink-0 items-center gap-3 rounded-lg px-3 py-3 {{ request()->routeIs($pattern) ? 'bg-indigo-600 text-white' : 'hover:bg-indigo-50 hover:text-indigo-600' }}">
-                            <x-icon-image class="h-5 w-5"/>{{ $label }}
+                            <x-dynamic-component :component="'lucide-'.$icon" class="h-5 w-5"/>{{ $label }}
                         </a>
                     @endforeach
                 </nav>
