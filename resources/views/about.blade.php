@@ -4,8 +4,12 @@
         <section class="{{ $dark ? 'bg-indigo-950 text-white' : 'bg-white text-slate-800' }}">
             <div class="mx-auto max-w-5xl px-4 py-14 sm:px-6">
                 <div class="flex flex-col items-start gap-8 sm:flex-row sm:items-center">
-                    <div class="grid h-36 w-36 shrink-0 place-items-center rounded-full {{ $dark ? 'bg-indigo-900 text-orange-300' : 'bg-indigo-50 text-indigo-300' }}">
-                        <x-icon-image class="w-14 h-14"/>
+                    <div class="grid h-36 w-36 shrink-0 place-items-center overflow-hidden rounded-full {{ $dark ? 'bg-indigo-900 text-orange-300' : 'bg-indigo-50 text-indigo-300' }}">
+                        @if(!empty($m['photo']))
+                            <img src="{{ asset($m['photo']) }}" alt="{{ $m['name'] }}" class="h-full w-full object-cover">
+                        @else
+                            <x-icon-image class="w-14 h-14"/>
+                        @endif
                     </div>
                     <div>
                         <h2 class="text-3xl font-extrabold">{{ $m['name'] }}</h2>

@@ -23,11 +23,11 @@ class DatabaseSeeder extends Seeder
         $cats = collect(['Fire', 'Water', 'Wind', 'Dark'])->map(fn ($n) => Category::create(['name' => $n]));
 
         $jp = Store::create(['name' => 'Card Rush', 'country' => 'Japan', 'url' => 'https://example.com/cardrush',
-            'rating' => 4.8, 'description' => 'Toko kartu besar di Jepang.']);
+            'logo' => 'images/stores/TK01.jpg', 'rating' => 4.8, 'description' => 'Toko kartu besar di Jepang.']);
         $id1 = Store::create(['name' => 'Kartu Kita', 'country' => 'Indonesia', 'url' => 'https://example.com/kartukita',
-            'rating' => 4.6, 'description' => 'Toko kartu TCG Indonesia.']);
+            'logo' => 'images/stores/TK02.jpg', 'rating' => 4.6, 'description' => 'Toko kartu TCG Indonesia.']);
         $id2 = Store::create(['name' => 'Dex Corner', 'country' => 'Indonesia', 'url' => 'https://example.com/dexcorner',
-            'rating' => 4.3, 'description' => 'Spesialis Digimon dan Pokemon.']);
+            'logo' => 'images/stores/TK03.jpg', 'rating' => 4.3, 'description' => 'Spesialis Digimon dan Pokemon.']);
 
         $rows = [
             [$digimon, 'D001', 'Agumon', 'C', 100], [$digimon, 'D002', 'Gabumon', 'R', 200],

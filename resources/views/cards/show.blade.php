@@ -34,8 +34,8 @@
         <div class="grid gap-4 md:grid-cols-2">
             @forelse($stores as $store)
                 <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
-                    <div class="grid h-36 place-items-center bg-orange-50 text-orange-300">
-                        @if($store->logo_url)<img src="{{ $store->logo_url }}" class="h-full w-full object-cover" alt="">@else<x-icon-image class="w-12 h-12"/>@endif
+                    <div class="grid h-36 place-items-center overflow-hidden bg-orange-50 text-orange-300">
+                        @if($store->logo_url)<img src="{{ $store->logo_url }}" class="h-full w-full object-cover" alt="{{ $store->name }}">@else<x-icon-image class="w-12 h-12"/>@endif
                     </div>
                     <div class="border-t border-slate-200 p-5">
                         <div class="flex items-start justify-between gap-3">

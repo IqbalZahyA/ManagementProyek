@@ -5,8 +5,8 @@
             <h1 class="text-5xl font-extrabold text-white sm:text-6xl">DigiDex</h1>
             <p class="mt-3 text-lg text-indigo-200">Your Digimon Card Information Hub</p>
         </div>
-        <div class="hidden h-48 place-items-center rounded-2xl border-2 border-dashed border-orange-400/60 text-orange-300 md:grid">
-            <x-icon-image class="w-20 h-20"/>
+        <div class="mx-auto w-fit overflow-hidden rounded-2xl shadow-xl ring-1 ring-white/10 md:ml-auto md:mr-0">
+            <x-icon-image src="images/brand/DASB01.png" alt="DigiDex Banner" class="block h-52 w-auto sm:h-60"/>
         </div>
     </div>
     <form action="{{ route('cards.index') }}" method="GET" class="mx-auto max-w-7xl px-4 pb-10 sm:px-6">

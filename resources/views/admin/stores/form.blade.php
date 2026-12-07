@@ -21,7 +21,13 @@
         <label class="block font-semibold">Description
             <textarea name="description" rows="3" class="{{ $input }}">{{ old('description', $store->description) }}</textarea></label>
         <label class="block font-semibold">Logo
-            <input type="file" name="logo" accept="image/*" class="mt-1 block w-full text-sm"></label>
+            @if($store->logo_url)
+                <div class="mt-2 h-32 w-56 overflow-hidden rounded-lg border border-slate-200 bg-orange-50">
+                    <img src="{{ $store->logo_url }}" alt="{{ $store->name }}" class="h-full w-full object-cover">
+                </div>
+            @endif
+            <input type="file" name="logo" accept="image/*" class="mt-2 block w-full text-sm">
+            @error('logo')<span class="text-sm font-normal text-red-600">{{ $message }}</span>@enderror</label>
         <div class="flex gap-3">
             <button class="rounded-lg bg-indigo-600 px-6 py-2.5 font-bold text-white hover:bg-indigo-700">Save</button>
             <a href="{{ route('admin.stores.index') }}" class="rounded-lg border border-slate-300 px-6 py-2.5 font-semibold hover:bg-slate-50">Cancel</a>
